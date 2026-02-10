@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { GraduationCap, Menu, X, ChevronDown, User, Lock, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, User, Lock, LogOut } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import ktuLogo from "@/assets/ktu-logo.png";
 import { cn } from "@/lib/utils";
 interface NavItem {
   label: string;
@@ -191,8 +192,8 @@ export default function Navbar() {
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
-            <GraduationCap className="h-5 w-5 text-primary-foreground" />
+          <div className="h-9 w-9 rounded-lg overflow-hidden flex items-center justify-center">
+            <img src={ktuLogo} alt="KTU Logo" className="h-9 w-9 object-contain" />
           </div>
           <span className="font-heading font-semibold text-lg hidden sm:block">
             ​KTU        
