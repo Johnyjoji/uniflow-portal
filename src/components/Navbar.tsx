@@ -15,7 +15,7 @@ const navItems: NavItem[] = [{
   label: "Home",
   children: [{
     label: "Dashboard",
-    path: "/"
+    path: "/dashboard"
   }, {
     label: "Alerts",
     path: "/alerts"
@@ -191,7 +191,7 @@ export default function Navbar() {
   return <header className="sticky top-0 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-white/30">
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+        <Link to="/dashboard" className="flex items-center gap-2.5 shrink-0">
           <div className="h-9 w-9 rounded-lg overflow-hidden flex items-center justify-center">
             <img src={ktuLogo} alt="KTU Logo" className="h-9 w-9 object-contain" />
           </div>
