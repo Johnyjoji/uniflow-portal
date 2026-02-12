@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "@/components/Layout";
+import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
 import Alerts from "@/pages/Alerts";
 import PaymentRequests from "@/pages/PaymentRequests";
@@ -41,9 +42,10 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route element={<Layout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/alerts" element={<Alerts />} />
             <Route path="/payment-requests" element={<PaymentRequests />} />
             <Route path="/update-contact" element={<UpdateContact />} />
@@ -70,9 +72,9 @@ const App = () => (
             <Route path="/suraksha-profile" element={<SurakshaProfile />} />
             <Route path="/suraksha-claims" element={<SurakshaClaims />} />
             <Route path="/suraksha-reports" element={<SurakshaReports />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Layout>
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
